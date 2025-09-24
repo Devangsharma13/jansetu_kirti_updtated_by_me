@@ -1,0 +1,16 @@
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+  }
+  .stat-box {
+    padding: 20px;
+    width: 180px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+  }
+  .blue { background: #007bff; }
+  .orange { background: #ff9800; }
+  .green { background: #4caf50; }

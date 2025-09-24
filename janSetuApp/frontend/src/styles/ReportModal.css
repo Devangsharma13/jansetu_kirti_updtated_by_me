@@ -1,0 +1,226 @@
+/* ========================= */
+/* Modal Overlay */
+/* ========================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 15px;
+  backdrop-filter: blur(4px);
+}
+
+/* ========================= */
+/* Modal Card */
+/* ========================= */
+.modal-card {
+  background: #1e1e1e;
+  color: #f1f1f1;
+  border-radius: 14px;
+  max-width: 1000px;   /* wider desktop fit */
+  width: 90%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* ========================= */
+/* Header */
+/* ========================= */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid #333;
+  background: #1e1e1e;
+}
+.modal-header h2 { font-size: 1.3rem; font-weight: 600; }
+.close-btn { border: none; background: none; color: #bbb; font-size: 22px; cursor: pointer; }
+.close-btn:hover { color: #fff; transform: rotate(90deg); }
+
+/* ========================= */
+/* Body Layout */
+/* ========================= */
+.modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Desktop: two-column grid */
+@media (min-width: 900px) {
+  .modal-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .section-card.stretch {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* Scrollbar Styling */
+.modal-body::-webkit-scrollbar { width: 8px; }
+.modal-body::-webkit-scrollbar-thumb { background: #555; border-radius: 4px; }
+.modal-body::-webkit-scrollbar-thumb:hover { background: #777; }
+
+/* ========================= */
+/* Section Cards */
+/* ========================= */
+.section-card {
+  background: #2a2a2a;
+  border-radius: 10px;
+  padding: 12px 14px; /* reduced padding */
+  border: 1px solid #3a3a3a;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+.section-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; }
+
+/* Inputs */
+.section-card input,
+.section-card textarea {
+  width: 100%;
+  padding: 9px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #1e1e1e;
+  color: #fff;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+.section-card textarea { height: 90px; resize: vertical; }
+.section-card input:focus,
+.section-card textarea:focus {
+  border-color: #4dabf7;
+  box-shadow: 0 0 5px rgba(77,171,247,0.4);
+  outline: none;
+}
+
+/* ========================= */
+/* Photo Upload */
+/* ========================= */
+.photo-upload {
+  border: 2px dashed #666;
+  border-radius: 10px;
+  padding: 20px;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+}
+.photo-upload:hover { border-color: #4dabf7; background: rgba(77,171,247,0.05); }
+
+.photo-preview {
+  width: 100%;
+  max-height: 40vh; /* prevent image from eating entire modal */
+  object-fit: contain;
+  border-radius: 8px;
+}
+.photo-timestamp { margin-top: 4px; font-size: 0.8rem; color: #aaa; }
+
+/* ========================= */
+/* Map */
+/* ========================= */
+.map-container {
+  width: 100%;
+  height: 280px; /* bigger map */
+  border-radius: 8px;
+  border: 1px solid #444;
+  flex: 1;
+}
+@media (min-width: 1200px) {
+  .map-container { height: 320px; }
+}
+
+/* Location Field */
+.location-wrapper { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.location-label { font-size: 0.8rem; color: #bbb; }
+.location-input {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #1e1e1e;
+  color: #fff;
+  font-size: 0.9rem;
+}
+.location-input:focus { border-color: #4dabf7; box-shadow: 0 0 6px rgba(77,171,247,0.35); }
+
+/* ========================= */
+/* Voice Recorder */
+/* ========================= */
+.voice-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  background: #444;
+  color: #fff;
+  border: none;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.voice-btn:hover { background: #555; }
+.voice-btn.recording { background: #e74c3c; animation: recordingBlink 1s infinite alternate; }
+.audio-controls { display: flex; gap: 6px; align-items: center; }
+.audio-player { flex: 1; }
+.delete-btn {
+  background: #e74c3c;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+}
+.delete-btn:hover { background: #c0392b; }
+
+/* ========================= */
+/* Footer */
+/* ========================= */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid #333;
+  background: #1e1e1e;
+}
+.cancel-btn { background: #555; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; color: #fff; }
+.cancel-btn:hover { background: #777; }
+.submit-btn {
+  background: linear-gradient(to right, #4dabf7, #3bc9db);
+  border: none;
+  border-radius: 6px;
+  padding: 9px 20px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(61,193,219,0.35); }
+
+/* ========================= */
+/* Animations */
+/* ========================= */
+@keyframes fadeInUp { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+.fade-in { animation: fadeInUp 0.4s ease both; }
+@keyframes recordingBlink { from{background:#e74c3c;} to{background:#c0392b;} }
